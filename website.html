@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Muzaffargarh - Advanced Glassmorphic Node</title>
+    <!-- Vector Icons Dynamic Architecture Library -->
+    <link rel="stylesheet" href="https://cloudflare.com">
+    <style>
+        :root {
+            --bg-master: linear-gradient(135deg, #01040f 0%, #030712 25%, #1e3a8a 65%, #0284c7 100%);
+            --glass-core: rgba(15, 23, 42, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-glow: rgba(6, 182, 212, 0.35);
+            --cyan-neon: #06b6d4;
+            --blue-electric: #2563eb;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --text-secondary: #cbd5e1;
+            --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            scroll-behavior: smooth;
+        }
+        body {
+            background: var(--bg-master);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        body::before {
+            content: ''; position: fixed; width: 650px; height: 650px; border-radius: 50%;
+            top: -15%; left: -10%; background: var(--blue-electric); filter: blur(200px); z-index: -1; opacity: 0.6;
+        }
+        body::after {
+            content: ''; position: fixed; width: 650px; height: 650px; border-radius: 50%;
+            bottom: -15%; right: -10%; background: var(--cyan-neon); filter: blur(200px); z-index: -1; opacity: 0.5;
+        }
+        .container { width: 88%; margin: 0 auto; max-width: 1400px; }
+        /* Fullscreen Security Gateway Board Layout */
+        .auth-gatekeeper-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #020617 20%, #0f172a 100%);
+            z-index: 10000; display: flex; align-items: center; justify-content: center;
+            transition: var(--transition-smooth);
+        }
+        .auth-gatekeeper-overlay.unlocked {
+            opacity: 0; pointer-events: none; transform: scale(1.05);
+        }
+        .login-card {
+            width: 95%; max-width: 450px; padding: 50px; text-align: center;
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border); border-radius: 24px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+        }
+        .main-wrapper { opacity: 0; pointer-events: none; transition: opacity 0.6s ease; }
+        .main-wrapper.authorized { opacity: 1; pointer-events: auto; }
+        .glass-panel {
+            background: var(--glass-core); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border); border-radius: 20px; box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: var(--transition-smooth);
+        }
+        .glass-panel:hover {
+            border-color: rgba(255, 255, 255, 0.25); box-shadow: 0 20px 40px var(--glass-glow); transform: translateY(-6px);
+        }
+        .action-ctrl-btn {
+            display: inline-flex; align-items: center; gap: 10px; padding: 14px 32px;
+            background: linear-gradient(135deg, var(--blue-electric), var(--cyan-neon));
+            color: #fff; text-decoration: none; border-radius: 35px; font-weight: 700; border: none; cursor: pointer;
+            box-shadow: 0 5px 15px rgba(37, 99, 235, 0.4); transition: var(--transition-smooth);
+        }
+        .action-ctrl-btn:hover { transform: scale(1.03); box-shadow: 0 8px 22px rgba(6, 182, 212, 0.6); }
+        
+        header { position: fixed; top: 25px; left: 50%; transform: translateX(-50%); width: 88%; max-width: 1400px; z-index: 999; }
+        .nav-deck { display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; border-radius: 40px; }
+        .nav-links { display: flex; list-style: none; gap: 35px; }
+        .nav-links a { text-decoration: none; color: var(--text-secondary); font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover { color: #fff; text-shadow: 0 0 8px var(--cyan-neon); }
+        /* 100vh Complete Monitor Screen Size Wallpaper Space */
+        .hero-deck {
+            min-height: 100vh; width: 100%; display: flex; align-items: center;
+            background: linear-gradient(rgba(2,6,23,0.45), rgba(2,6,23,0.85)), url('https://placeholder.com') no-repeat center center/cover;
+            padding-top: 80px;
+        }
+        .portal-headline {
+            text-align: center; font-size: 2.8rem; font-weight: 800; margin-bottom: 50px;
+            background: linear-gradient(135deg, #fff, var(--cyan-neon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .portal-headline::after {
+            content: ''; display: block; width: 100px; height: 4px; background: var(--cyan-neon); margin: 12px auto 0; border-radius: 4px;
+        }
+        .layout-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .service-node { padding: 45px 35px; text-align: center; }
+        .service-node i { font-size: 3rem; color: var(--cyan-neon); margin-bottom: 20px; }
+        .layout-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 35px; }
+        .course-node { padding: 35px; display: flex; gap: 20px; }
+        .course-icon { background: rgba(37, 99, 235, 0.15); padding: 20px; border-radius: 12px; font-size: 2rem; color: var(--cyan-neon); height: fit-content; }
+        
+        .form-row { margin-bottom: 20px; text-align: left; }
+        .form-row label { display: block; margin-bottom: 8px; font-size: 0.9rem; color: var(--text-muted); }
+        .ui-field {
+            width: 100%; padding: 15px; background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border);
+            border-radius: 10px; color: #fff; outline: none; font-size: 0.95rem; transition: var(--transition-smooth);
+        }
+        .ui-field:focus { border-color: var(--cyan-neon); background: rgba(255,255,255,0.08); box-shadow: 0 0 12px rgba(6, 182, 212, 0.3); }
+        /* Admission Modal Interactive Layer Styles */
+        .modal-screen-mask {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(2,6,23,0.85);
+            backdrop-filter: blur(15px); z-index: 9999; display: flex; align-items: center; justify-content: center;
+            opacity: 0; pointer-events: none; transition: var(--transition-smooth);
+        }
+        .modal-screen-mask.visible { opacity: 1; pointer-events: auto; }
+        .modal-body-panel {
+            width: 90%; max-width: 600px; padding: 50px; position: relative;
+            transform: scale(0.85); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-screen-mask.visible .modal-body-panel { transform: scale(1); }
+        .exit-modal-trigger {
+            position: absolute; top: 22px; right: 22px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border);
+            width: 38px; height: 38px; border-radius: 50%; color: #fff; cursor: pointer; font-size: 1.1rem; transition: 0.3s;
+        }
+        .exit-modal-trigger:hover { background: #ef4444; border-color: #ef4444; transform: rotate(90deg); }
+        /* Helpdesk Dynamic Side Chatbot Layout Blueprint */
+        .chatbot-anchor-deck { position: fixed; bottom: 30px; right: 30px; z-index: 999; }
+        .chatbot-activation-sphere {
+            width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--blue-electric), var(--cyan-neon));
+            color: #fff; font-size: 1.6rem; border: none; cursor: pointer; box-shadow: 0 5px 20px rgba(6,182,212,0.5);
+            transition: var(--transition-smooth);
+        }
+        .chatbot-activation-sphere:hover { transform: scale(1.08) rotate(15deg); }
+        .chat-mainframe-box {
+            position: absolute; bottom: 75px; right: 0; width: 360px; height: 470px;
+            display: flex; flex-direction: column; overflow: hidden; opacity: 0; pointer-events: none;
+            transform: translateY(20px); transition: var(--transition-smooth);
+        }
+        .chat-mainframe-box.expanded { opacity: 1; pointer-events: auto; transform: translateY(0); }
+         .chat-title-banner button {
+    background: rgba(255,255,255,0.1) !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    color: #fff !important;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: 0.2s;
+}
+.chat-title-banner button:hover {
+    background: #ef4444 !important; /* Hover karne par red hojayega */
+}
+
+        .chat-logs-viewport { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: rgba(10,15,30,0.7); }
+        .msg-bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 0.9rem; line-height: 1.4; }
+        .msg-bubble.bot { background: rgba(255,255,255,0.06); color: #e2e8f0; align-self: flex-start; border-bottom-left-radius: 3px; }
+        .msg-bubble.user { background: var(--blue-electric); color: #fff; align-self: flex-end; border-bottom-right-radius: 3px; }
+        .chat-input-bar { padding: 12px; background: #070a13; display: flex; gap: 8px; border-top: 1px solid var(--glass-border); }
+        /* Heavy Massive Content Footer Framework */
+        .portal-heavy-footer {
+            background: rgba(2, 4, 14, 0.9); border-top: 1px solid var(--glass-border); padding: 85px 0 35px 0; margin-top: 60px;
+        }
+        .footer-universe-grid { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 45px; margin-bottom: 50px; }
+        .footer-universe-grid h4 { font-size: 1.25rem; margin-bottom: 25px; color: #fff; letter-spacing: 0.5px; }
+        .footer-universe-grid p, .footer-universe-grid li { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; list-style: none; }
+        .footer-universe-grid a { color: var(--text-muted); text-decoration: none; transition: 0.2s; }
+        .footer-universe-grid a:hover { color: var(--cyan-neon); padding-left: 4px; }
+        .telemetry-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        @media(max-width:1024px){ .footer-universe-grid, .layout-grid-2 { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+    <!-- Master Gateway Security Entry Gate -->
+    <div class="auth-gatekeeper-overlay" id="authGatekeeper">
+        <div class="login-card">
+            <i class="fa-solid fa-shield-halved" style="font-size: 3.5rem; color: var(--cyan-neon); margin-bottom: 20px;"></i>
+            <h2 style="margin-bottom: 10px;">Security Mainframe Access</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 30px;">Authenticate core credential tokens to mount administrative web clusters.</p>
+            <form id="gatekeeperForm">
+                <div class="form-row">
+                    <label>Identity Handle (Username)</label>
+                    <input type="text" id="gateUser" class="ui-field" placeholder="admin" value="admin" required>
+                </div>
+                <div class="form-row">
+                    <label>Cryptographic Passcode (Password)</label>
+                    <input type="password" id="gatePass" class="ui-field" placeholder="••••••••" value="1234" required>
+                </div>
+                <p style="color: var(--text-muted); font-size: 0.8rem; margin: -10px 0 20px 0; text-align: left;">Console Handshake Keys: <b>admin</b> & <b>1234</b></p>
+                <button type="submit" class="action-ctrl-btn" style="width: 100%; justify-content: center;">Validate Key Exchange</button>
+            </form>
+        </div>
+    </div>
+    <!-- Main Platform Structural Frame Wrapper -->
+    <div class="main-wrapper" id="portalMainframe">
+        
+        <!-- Floating Glass Top Navigation Deck -->
+        <header>
+            <div class="nav-deck glass-panel">
+                <div class="brand-logo"><i class="fa-solid fa-server"></i> DIGITAL MUZAFFARGARH</div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Modules</a></li>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#contact">Terminal</a></li>
+                </ul>
+                <button class="action-ctrl-btn" id="openApplyBtn">
+                    <i class="fa-solid fa-file-signature"></i> Apply Online
+                </button>
+            </div>
+        </header>
+        <!-- Ultra Full Page Wallpaper Viewport Matrix -->
+        <section id="home" class="hero-deck">
+            <div class="container">
+                <div class="glass-panel" style="max-width: 720px; padding: 60px; backdrop-filter: blur(25px);">
+                    <span style="color: var(--cyan-neon); font-weight: 800; letter-spacing: 2.5px; font-size: 0.85rem; text-transform: uppercase; display: block; margin-bottom: 12px;">Unified Regional Mainframe</span>
+                    <h1 style="font-size: 3.6rem; font-weight: 900; line-height: 1.15; margin-bottom: 20px;">Digital Muzaffargarh</h1>
+                    <p style="color: var(--text-secondary); font-size: 1.2rem; line-height: 1.6; margin-bottom: 35px;">Connect instantly with advanced state identity nodes, operational citizen grievance logs, and premium silicon-stack skill certification matrices deployed across the district infrastructure.</p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                        <button class="action-ctrl-btn" id="heroApplyBtn">Launch Admission Token</button>
+                        <a href="#services" class="action-ctrl-btn" style="background: rgba(255,255,255,0.04); border: 1px solid var(--glass-border); box-shadow: none;">Verify e-Services</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- District Citizen Service Command Blocks -->
+        <section id="services" style="padding: 100px 0;">
+            <div class="container">
+                <h2 class="portal-headline">Citizen Command Modules</h2>
+                <div class="layout-grid-3">
+                    <div class="service-node glass-panel">
+                        <i class="fa-solid fa-fingerprint"></i>
+                        <h3>Identity Ledger Node</h3>
+                        <p style="color: var(--text-secondary); margin-top: 12px;">Direct verification pipelines routing domestic state records, automated domicile filings, and certificate verifications securely.</p>
+                    </div>
+                    <div class="service-node glass-panel">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <h3>Commercial Grid Map</h3>
+                        <p style="color: var(--text-secondary); margin-top: 12px;">Map verified corporate directories and index local economic business units directly inside global trade routes.</p>
+                    </div>
+                    <div class="service-node glass-panel">
+                        <i class="fa-solid fa-headset"></i>
+                        <h3>Centralized Redress</h3>
+                        <p style="color: var(--text-secondary); margin-top: 12px;">Public dispute handling interfaces routing high-priority feedback arrays directly to legislative tracking monitors.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Academy Skill Architecture Arrays -->
+        <section id="courses" style="padding: 100px 0; background: rgba(0,0,0,0.25);">
+            <div class="container">
+                <h2 class="portal-headline">Silicon Technical Deployments</h2>
+                <div class="layout-grid-2">
+                    <div class="course-node glass-panel">
+                        <div class="course-icon"><i class="fa-solid fa-code"></i></div>
+                        <div><h3>Full Stack Architecture</h3><p style="color: var(--text-muted); margin-top: 8px;">Master high throughput system patterns, cloud automation servers, dynamic web frameworks, and reactive structures.</p></div>
+                    </div>
+                    <div class="course-node glass-panel">
+                        <div class="course-icon"><i class="fa-solid fa-brain"></i></div>
+                        <div><h3>AI & Deep Learning Modules</h3><p style="color: var(--text-muted); margin-top: 8px;">Train multi-layer vector arrays, build natural pattern language compilation layers, and deploy predictive vision tools.</p></div>
+                    </div>
+                    <div class="course-node glass-panel">
+                        <div class="course-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div><h3>Data Analytics Matrix</h3><p style="color: var(--text-muted); margin-top: 8px;">Process complex telemetry inputs, design analytical visualization tools, and compile statistical probability equations.</p></div>
+                    </div>
+                    <div class="course-node glass-panel">
+                        <div class="course-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div><h3>Cyber Security Defensive Systems</h3><p style="color: var(--text-muted); margin-top: 8px;">Implement penetration threat scanning vectors, isolate system access endpoints, and design safe cryptographic layers.</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- System Control Center Statistics Node -->
+        <section id="contact" style="padding: 100px 0;">
+            <div class="container">
+                <h2 class="portal-headline">Command Core Terminal</h2>
+                <div class="glass-panel" style="max-width: 650px; margin: 0 auto; padding: 50px; text-align: center;">
+                    <h3>Central Telemetry Streams</h3>
+                    <div class="telemetry-row" style="margin-top: 25px;"><span>Operational Node Cluster</span><span style="color: #22c55e; font-weight:700;"><span style="width:8px; height:8px; background:#22c55e; display:inline-block; border-radius:50%; box-shadow:0 0 10px #22c55e; margin-right:6px;"></span> ACTIVE</span></div>
+                    <div class="telemetry-row"><span>Secure Server Response Time</span><span>2.84ms</span></div>
+                    <div class="telemetry-row"><span>Active Handshake Streams</span><span id="telemetrySignals">8,194</span></div>
+                </div>
+            </div>
+        </section>
+        /* Heavy Footing Cluster Stack Links Mapping */
+        <footer class="portal-heavy-footer">
+            <div class="container">
+                <div class="footer-universe-grid">
+                    <div>
+                        <h4>DIGITAL MUZAFFARGARH</h4>
+                        <p>The premium foundational technical matrix establishing decentralized civic frameworks, low-latency databases, enterprise level training protocols, and software infrastructure deployments across the district.</p>
+                    </div>
+                    <div><h4>System Paths</h4><ul><li><a href="#home">Control Platform</a></li><li><a href="#services">Civic Nodes</a></li><li><a href="#courses">Tech Matrices</a></li><li><a href="#contact">Terminal Feed</a></li></ul></div>
+                    <div><h4>Regulatory Node Sets</h4><ul><li><a href="#">Information Act Codes</a></li><li><a href="#">Server Encryption Audits</a></li><li><a href="#">Privacy Handshake Manuals</a></li><li><a href="#">Network Security Frameworks</a></li></ul></div>
+                    <div><h4>Emergency Infrastructure</h4><p>Operations Hot-Line: 111-MZG-SYS</p><p>Cyber Incident Hub: security@digitalmuzaffargarh.gov.pk</p><p>District Core Line: +92 66 9200123</p></div>
+                </div>
+                <div class="bottom-bar"><p>&copy; 2026 Digital Muzaffargarh Quantum Core. System frameworks configured under cryptographic data laws.</p></div>
+            </div>
+        </footer>
+    </div> <!-- Closes Main Platform Wrapper -->
+    <!-- Online Application Form Popup Overlay Window Component -->
+    <div class="modal-screen-mask" id="applyModalNode">
+        <div class="modal-body-panel glass-panel">
+            <!-- Dynamic Close Trigger Cross -->
+            <button class="exit-modal-trigger" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            
+            <h2 style="margin-bottom: 12px; font-size: 2.1rem;"><i class="fa-solid fa-file-signature" style="color: var(--cyan-neon);"></i> Training Admission Node</h2>
+            <p style="color: var(--text-muted); margin-bottom: 30px; font-size: 0.95rem;">Deploy target identity parameters to register records into the skill academy database registry.</p>
+            
+            <form id="admissionForm">
+                <div class="form-row">
+                    <label>Legal Identification Name</label>
+                    <input type="text" class="ui-field" placeholder="Enter Full Name" required>
+                </div>
+                <div class="form-row">
+                    <label>Secure Communication Mail</label>
+                    <input type="email" class="ui-field" placeholder="name@domain.com" required>
+                </div>
+                <div class="form-row">
+                    <label>Target Academic Track Program</label>
+                    <select class="ui-field" style="background:#0f172a;" required>
+                        <option value="">Select Specialization Pipeline...</option>
+                        <option value="fs">Full Stack Software Architecture</option>
+                        <option value="ai">Artificial Intelligence Labs</option>
+                        <option value="ds">Data Science & Engineering</option>
+                        <option value="cs">Cyber Security Defensive Topology</option>
+                    </select>
+                </div>
+                <button type="submit" class="action-ctrl-btn" style="width: 100%; justify-content: center; margin-top: 20px;">Deploy Registration Token</button>
+            </form>
+        </div>
+    </div>
+    <!-- Floating Helpdesk Dynamic Side Chatbot Module -->
+    <div class="chatbot-anchor-deck">
+        <!-- Floating Activation Sphere Trigger Button -->
+        <button class="chatbot-activation-sphere" id="chatToggleBtn" style="display:flex; align-items:center; justify-content:center;">
+    <i class="fa-solid fa-comments" style="font-size:1.5rem;"></i>
+</button>
+
+        
+        <div class="chat-mainframe-box glass-panel" id="chatboxNode">
+            <div class="chat-title-banner">
+                <span style="font-weight:700; font-size:0.95rem;"><i class="fa-solid fa-microchip" style="color:var(--cyan-neon);"></i> MZG Helpdesk Core</span>
+                <button id="chatMinimizeBtn" style="background:none; border:none; color:#94a3b8; cursor:pointer;"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            
+            <!-- Chat logs viewport message log shell container -->
+            <div class="chat-logs-viewport" id="chatLogsStream">
+                <div class="msg-bubble bot">Assalam-o-Alaikum! Welcome to Digital Muzaffargarh system. Aap yahan technical course tracks, eligibility parameters aur citizen query handling nodes pooch sakte hain.</div>
+            </div>
+            
+            <div class="chat-input-bar">
+                <input type="text" id="chatQueryInput" class="ui-field" placeholder="Ask query..." style="padding:10px;">
+                <button class="action-ctrl-btn" id="chatSendBtn" style="padding:10px 18px;"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+    <!-- External Dynamic Execution Script Matrix Mapping Hook -->
+    <script src="website.js"></script>
+</body>
+</html>
